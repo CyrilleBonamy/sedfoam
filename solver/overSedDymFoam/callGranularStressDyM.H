@@ -162,14 +162,15 @@ else if (granularRheology.on())
 //
 else
 {
-    nuEffa = sqr(Ct)*turbulenceb->nut() + nua;
+    // Ct model for the particle phase eddy viscosity (RAS) plus the particle
+    // phase SGS viscosity (LES)
+    nuEffa = sqr(Ct)*turbulenceb->nut() + nua + turbulencea->nut();
     nuEffb = turbulenceb->nut() + nub;
 
     // set pa and nuFra to zero if kineticTheory and granularRheology are off
     pa = pa*scalar(0.0);
     nuFra = nua*scalar(0.0);
     muFra = nua*scalar(0.0)*rhoa;
-    nuEffa = nua + turbulencea->nut();
     lambdaUa = nua*rhoa*scalar(0.0);
     muEff =    nub*rhob;
 }

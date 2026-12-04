@@ -121,15 +121,29 @@ int main(int argc, char *argv[])
        }
        else
        {
-           Info<< "Turbulence suspension coefficient SUS can't be negative"
-               << endl;
+           FatalErrorInFunction
+               << "Turbulence suspension coefficient SUS can't be negative"
+               << exit(FatalError);
        }
     }
     // Test on granular stress model
     if (kineticTheory.on() && granularRheology.on())
     {
-        Info<< "\nKinetic theory and granular rheology are set on." << endl;
-        Info<< " This option is not supported!" << endl;
+        FatalErrorInFunction
+            << "Kinetic theory and granular rheology are both set on."
+            << " This option is not supported!" << exit(FatalError);
+    }
+    // Ct model combined with a particle phase LES model
+    if
+    (
+        Ct.value() > 0
+     && turbulencePropertiesa.get<word>("simulationType") == "LES"
+    )
+    {
+        WarningInFunction
+            << "Ct > 0 with a LES model for the particle phase:"
+            << " the particle eddy viscosity Ct^2*nutb is added to the"
+            << " particle SGS viscosity." << endl;
     }
     // stress formulation
     Switch faceMomentum

@@ -109,15 +109,29 @@ int main(int argc, char *argv[])
        }
        else
        {
-           Info<< "Turbulence suspension coefficient SUS can't be negative"
-               << endl;
+           FatalErrorInFunction
+               << "Turbulence suspension coefficient SUS can't be negative"
+               << exit(FatalError);
        }
     }
     // Test on granular stress model
     if (kineticTheory.on() && granularRheology.on())
     {
-        Info<< "\nKinetic theory and granular rheology are set on." << endl;
-        Info<< " This option is not supported!" << endl;
+        FatalErrorInFunction
+            << "Kinetic theory and granular rheology are both set on."
+            << " This option is not supported!" << exit(FatalError);
+    }
+    // Ct model combined with a particle phase LES model
+    if
+    (
+        Ct.value() > 0
+     && turbulencePropertiesa.get<word>("simulationType") == "LES"
+    )
+    {
+        WarningInFunction
+            << "Ct > 0 with a LES model for the particle phase:"
+            << " the particle eddy viscosity Ct^2*nutb is added to the"
+            << " particle SGS viscosity." << endl;
     }
     // stress formulation
     Switch faceMomentum
@@ -128,6 +142,10 @@ int main(int argc, char *argv[])
         << endl;
     // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
+#ifdef FLUIDKISO
+    Info<< "\nsedFoam_rbgh_v2: the isotropic fluid Reynolds stress"
+        << " -2/3 rhob beta k delta_ij is included (RAS)" << endl;
+#endif
     Info<< "\nStarting time loop\n" << endl;
 
     while (runTime.run())
@@ -182,6 +200,17 @@ int main(int argc, char *argv[])
                 {
                     spherSigmaSGSb = turbulenceb->spherSigmaSGS();
                 }
+#ifdef FLUIDKISO
+                // sedFoam_rbgh_v2: isotropic part of the fluid Reynolds
+                // stress, -2/3 rhob beta k delta_ij, in RAS
+                else if
+                (
+                    turbulencePropertiesb.get<word>("simulationType")=="RAS"
+                )
+                {
+                    spherSigmaSGSb = turbulenceb->k();
+                }
+#endif
                 turbulencea->correct();
                 if (turbulencePropertiesa.get<word>("simulationType")=="LES")
                 {

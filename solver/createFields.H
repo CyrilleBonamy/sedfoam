@@ -769,6 +769,21 @@ granularRheologyModel granularRheology
     Dsmall
 );
 
+// Dsmall is documented (and set in the tutorials) in
+// granularRheologyProperties: when present there, it overrides the value
+// read from transportProperties
+if
+(
+    Dsmall.readIfPresent
+    (
+        mesh.lookupObject<IOdictionary>("granularRheologyProperties")
+    )
+)
+{
+    Info<< "Dsmall read from granularRheologyProperties" << endl;
+}
+Info<< "Dsmall = " << Dsmall.value() << endl;
+
 volScalarField lambdaUa
 (
     IOobject
