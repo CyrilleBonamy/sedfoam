@@ -24,8 +24,13 @@ Pull requests are encouraged!
 
 Features
 --------
-A three-dimensional two-phase flow solver, SedFoam, has been developed for sediment transport applications. The solver is extended from twoPhaseEulerFoam available in the 2.1.0 release of the open-source CFD (computational fluid dynamics) toolbox OpenFOAM. In this approach the sediment phase is modeled as a continuum, and constitutive laws have to be prescribed for the sediment stresses. In the proposed solver, two different intergranular stress models are implemented: the kinetic theory of granular flows and the dense granular flow rheology μ(I). For the fluid stress, laminar or turbulent flow regimes can be simulated and three different turbulence models are available for sediment transport
-: a simple mixing length model (one-dimensional configuration only), a k − ε, a classical k − ω and a k − ω from Wilcox (2006).
+A three-dimensional two-phase flow solver, SedFoam, has been developed for sediment transport applications. The solver is extended from twoPhaseEulerFoam available in the 2.1.0 release of the open-source CFD (computational fluid dynamics) toolbox OpenFOAM. In this approach the sediment phase is modeled as a continuum, and constitutive laws have to be prescribed for the sediment stresses. Two families of intergranular stress models are implemented: the kinetic theory of granular flows and the dense granular flow rheology μ(I) / μ(Iv), with optional dilatancy and cohesion. For the fluid stress, laminar or turbulent flow regimes can be simulated with:
+
+*   RANS models adapted to sediment transport: mixing length (one-dimensional configuration only), k − ε, k − ω (Wilcox 1988 and 2006);
+*   a hybrid RANS-LES k − ω SAS model;
+*   LES with Smagorinsky or dynamic Lagrangian sub-grid scale models for the fluid and the particle phases.
+
+Additional executables are provided: `sedFoam_rbghMULES` (MULES-limited volume fraction transport), `overSedDymFoam_rbgh` (dynamic and overset meshes) and `sedVegFoam_rbgh` (flows through vegetation).
 
 Installation
 ------------
