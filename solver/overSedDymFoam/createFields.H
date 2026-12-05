@@ -777,6 +777,11 @@ granularRheologyModel granularRheology
     Dsmall
 );
 
+// Isotropic particle stress 2/3 Ct^2 k_b of the Ct model. It goes with the
+// Ct^2 nutb eddy viscosity in nuEffa, so it is not used with the kinetic
+// theory (the particle velocity fluctuations are then given by Theta)
+const scalar CtIso(kineticTheory.on() ? 0.0 : 1.0);
+
 // Dsmall is documented (and set in the tutorials) in
 // granularRheologyProperties: when present there, it overrides the value
 // read from transportProperties

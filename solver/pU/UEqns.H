@@ -55,7 +55,7 @@ volTensorField Rca
 (
     "Rca",
     ((2.0/3.0)*I)*((nuEffa+nuFra/(alpha+alphaSmall))*tr(gradUaT)
-    + spherSigmaSGSa)
+    + spherSigmaSGSa + CtIso*sqr(Ct)*turbulenceb->k())
     - (nuEffa+nuFra/(alpha+alphaSmall))*gradUaT
 );
 

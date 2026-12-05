@@ -95,7 +95,7 @@ Description
           // diagonal part of stress 2
           - (
                 scalar(2.0/3.0)*oneOverAlpha
-               *fvc::snGrad((alpha+alphaSmall)*(sqr(Ct)*turbulenceb->k()
+               *fvc::snGrad((alpha+alphaSmall)*(CtIso*sqr(Ct)*turbulenceb->k()
               + nuEffa*tr(gradUaT) + spherSigmaSGSa))
             )
            *rUaAf*mesh.magSf()

@@ -5,8 +5,12 @@ Reynolds stress -2/3 rhob beta k delta_ij in RAS.
 
 Run both cases first (Allrun in tutorials/RAS/1DSheetFlow and
 tutorials/RAS/1DSheetFlow_v2), then run this script from tutorials/Py.
-The figure is saved in Figures/compare1DSheetFlow_v2.png.
+The profiles at the latest time are saved in Figures/compare1DSheetFlow_v2.png
+and the time series of the sediment flux q_s(t) in
+Figures/compare1DSheetFlow_v2_qs.png, to check that both runs are converged
+before comparing the profiles.
 """
+import os
 import subprocess
 import sys
 import numpy as np
@@ -46,6 +50,31 @@ def readOpenFoam(sol):
 def sedimentFlux(r):
     """Depth-integrated sediment flux q_s = int alpha u_a dy (m^2/s)."""
     return np.trapezoid(r["alpha"] * r["ua"], r["y"])
+
+
+def listTimes(sol):
+    """Sorted list of the written time directories of a case (0 excluded)."""
+    times = []
+    for d in os.listdir(sol):
+        try:
+            t = float(d)
+        except ValueError:
+            continue
+        if t > 0 and os.path.isfile(os.path.join(sol, d, "U.a")):
+            times.append((t, d))
+    return sorted(times)
+
+
+def sedimentFluxHistory(sol):
+    """Time series of q_s from all the written time directories."""
+    X, Y, Z = fluidfoam.readmesh(sol)
+    tt, qs = [], []
+    for t, d in listTimes(sol):
+        alpha = fluidfoam.readscalar(sol, d, "alpha.a", verbose=False)
+        ua = fluidfoam.readvector(sol, d, "U.a", verbose=False)[0, :]
+        tt.append(t)
+        qs.append(np.trapezoid(alpha * ua, Y))
+    return np.array(tt), np.array(qs)
 
 
 #
@@ -136,4 +165,25 @@ fig.suptitle(
 )
 
 plt.savefig("Figures/compare1DSheetFlow_v2.png", facecolor="w", edgecolor="w", format="png")
+
+#
+# Time series of q_s, to check the convergence of both runs
+#
+fig2, ax2 = plt.subplots(figsize=(9, 5))
+for casedir, label, ls in cases:
+    tt, qs = sedimentFluxHistory(basepath + casedir)
+    ax2.plot(tt, qs, "k" + ls, marker="o", markersize=4, label=label)
+    if len(qs) > 1:
+        print(
+            "%s: q_s(t_end) = %.4e m^2/s, change over the last write interval = %.2f %%"
+            % (casedir, qs[-1], 100.0 * (qs[-1] - qs[-2]) / qs[-1])
+        )
+ax2.set_xlabel(r"$t$ (s)")
+ax2.set_ylabel(r"$q_s$ (m$^2$/s)")
+ax2.set_title("1DSheetFlow: sediment flux history, standard vs v2")
+ax2.grid()
+ax2.legend(loc="best", fontsize=10)
+fig2.tight_layout()
+fig2.savefig("Figures/compare1DSheetFlow_v2_qs.png", facecolor="w", edgecolor="w", format="png")
+
 plt.show()

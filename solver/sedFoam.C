@@ -142,10 +142,8 @@ int main(int argc, char *argv[])
         << endl;
     // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-#ifdef FLUIDKISO
-    Info<< "\nsedFoam_rbgh_v2: the isotropic fluid Reynolds stress"
-        << " -2/3 rhob beta k delta_ij is included (RAS)" << endl;
-#endif
+    Info<< "fluidIsotropicTurbStress (-2/3 rhob beta k delta_ij in RAS) : "
+        << fluidIsotropicTurbStress << endl;
     Info<< "\nStarting time loop\n" << endl;
 
     while (runTime.run())
@@ -200,17 +198,16 @@ int main(int argc, char *argv[])
                 {
                     spherSigmaSGSb = turbulenceb->spherSigmaSGS();
                 }
-#ifdef FLUIDKISO
-                // sedFoam_rbgh_v2: isotropic part of the fluid Reynolds
-                // stress, -2/3 rhob beta k delta_ij, in RAS
+                // isotropic part of the fluid Reynolds stress,
+                // -2/3 rhob beta k delta_ij, in RAS (fluidIsotropicTurbStress)
                 else if
                 (
-                    turbulencePropertiesb.get<word>("simulationType")=="RAS"
+                    fluidIsotropicTurbStress
+                 && turbulencePropertiesb.get<word>("simulationType")=="RAS"
                 )
                 {
                     spherSigmaSGSb = turbulenceb->k();
                 }
-#endif
                 turbulencea->correct();
                 if (turbulencePropertiesa.get<word>("simulationType")=="LES")
                 {
