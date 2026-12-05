@@ -20,11 +20,10 @@ You need OpenFOAM to build the executable. SedFoam versions released after SedFo
 
 <b>Supported OpenFOAM versions.</b> SedFoam is developed for the ESI version of OpenFOAM (openfoam.com). The continuous integration builds and tests SedFoam with OpenFOAM v2512 only; older ESI versions (v2006 and later) are expected to work but are not tested. The OpenFOAM Foundation versions (openfoam.org, versions 7 to 12) are not supported: the source code uses API functions (getOrDefault, get) that only exist in the ESI version.
 
-<b>Executables.</b> Allwmake builds the libraries and four solvers in $FOAM_USER_APPBIN:
+<b>Executables.</b> Allwmake builds the libraries and three solvers in $FOAM_USER_APPBIN:
 <ul>
-<li><code>sedFoam_rbgh</code>: the main solver;
+<li><code>sedFoam_rbgh</code>: the main solver, for static or dynamic meshes (mesh motion, AMI, adaptive mesh refinement, overset; tutorialsDyM);
 <li><code>sedFoam_rbghMULES</code>: same solver with a MULES-limited transport of the volume fraction;
-<li><code>overSedDymFoam_rbgh</code>: solver for dynamic and overset meshes (tutorialsDyM);
 <li><code>sedVegFoam_rbgh</code>: solver for flows through vegetation.
 </ul>
 

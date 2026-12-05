@@ -34,7 +34,7 @@ if (granularRheology.dilatancy())
     (
      fvm::ddt(alphaPlastic)
      + fvm::div(phia, alphaPlastic, "div(phia,alphaPlastic)")
-     - fvm::Sp(fvc::div(phia), alphaPlastic)
+     - fvm::Sp(fvc::div(fvc::absolute(phia, Ua)), alphaPlastic)
      ==
      -fvc::Sp(delta*magDtensor, alphaPlastic)    );
     phi_pl_Eqn.relax();

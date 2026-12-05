@@ -75,6 +75,12 @@ Description
         volVectorField HbbyA(Ub);
         HbbyA = rUbA*UbEqn.H();
 
+        // overset: interpolated HbyA on the calculated-interpolated faces
+        if (oversetMesh && massFluxInterpolation)
+        {
+            #include "interpolatedFaces.H"
+        }
+
         // Momentum flux at the cell faces for phase a
         surfaceScalarField phiDraga
         (
@@ -171,16 +177,35 @@ Description
                  phiDragb.boundaryFieldRef()[patchi] = 0.0;
              }
         }
+        // overset: no momentum flux on the hole faces
+        if (oversetMesh)
+        {
+            phiDraga *= faceMask;
+            phiDragb *= faceMask;
+        }
+        // ddt flux correction (with the face velocities on a dynamic mesh),
+        //      not on the faces which were hole faces at the previous time
+        //      step (overset)
+        surfaceScalarField ddtCorra(rUaAf*fvc::ddtCorr(Ua, phia, Ufa));
+        surfaceScalarField ddtCorrb(rUbAf*fvc::ddtCorr(Ub, phib, Ufb));
+        if (oversetMesh)
+        {
+            const surfaceScalarField faceMaskOld
+            (
+                localMin<scalar>(mesh).interpolate(cellMask.oldTime())
+            );
+            ddtCorra *= faceMaskOld;
+            ddtCorrb *= faceMaskOld;
+        }
         // Compute corrected velocity fluxes at cell faces
         //      (account for time evolution)
         surfaceScalarField phiUa
         (
-            (fvc::interpolate(HabyA) & mesh.Sf()) + rUaAf*fvc::ddtCorr(Ua, phia)
+            (fvc::interpolate(HabyA) & mesh.Sf()) + ddtCorra
         );
-
         surfaceScalarField phiUb
         (
-            (fvc::interpolate(HbbyA) & mesh.Sf()) + rUbAf*fvc::ddtCorr(Ub, phib)
+            (fvc::interpolate(HbbyA) & mesh.Sf()) + ddtCorrb
         );
         // Compute predicted velocity fluxes at cell faces
         //      (account for momentum fluxes computed at cell faces)
@@ -190,13 +215,27 @@ Description
         // Face-drag coefficients
         surfaceScalarField rAUKda(fvc::interpolate(beta/rhoa*K*rUaA));
         surfaceScalarField rAUKdb(fvc::interpolate(alpha/rhob*K*rUbA));
+        // overset: no drag coupling on the hole faces
+        if (oversetMesh)
+        {
+            rAUKda *= faceMask;
+            rAUKdb *= faceMask;
+        }
         // Compute predicted velocity fluxes at cell faces including
         //       including semi-implicit drag contribution
         surfaceScalarField phiHbyA
         (
-            alphaf*(phiaHbyA + rAUKda*phib)
-          + betaf*(phibHbyA + rAUKdb*phia)
+            alphaf*(phiaHbyA + rAUKda*fvc::absolute(phib, Ub))
+          + betaf*(phibHbyA + rAUKdb*fvc::absolute(phia, Ua))
         );
+
+        // overset: adjust the fluxes on the fringe to obey continuity
+        if (oversetMesh && adjustFringe)
+        {
+            fvc::makeRelative(phiHbyA, U);
+            oversetAdjustPhi(phiHbyA, U, zoneIdMass);
+            fvc::makeAbsolute(phiHbyA, U);
+        }
 
         // adjustPhi(phiHbyA, U, p_rbgh);
 
@@ -241,6 +280,10 @@ Description
             {
                 // Compute pressure gradient at cell faces
                 surfaceScalarField SfGradp(pEqn.flux()/Dp);
+                if (oversetMesh)
+                {
+                    SfGradp *= faceMask;
+                }
                 // Compute corrected velocity fluxes at cell faces
                 //       due to pressure gradient
                 surfaceScalarField phias(phiaHbyA - rUaAf*SfGradp/rhoa);
@@ -260,7 +303,7 @@ Description
                 phib = phi - alphaf*(phir);
 
                 // Compute contibuity error
-                #include "continuityErrs.H"
+                #include "continuityErrsSed.H"
                 p_rbgh.relax();
                 // Is it useful?
                 SfGradp = pEqn.flux()/Dp;
@@ -281,6 +324,12 @@ Description
                 volVectorField Ur(((1 - Db)*Uas - (1 - Da)*Ubs)/(1 - Da*Db));
                 // Compute mixture velocity flux at cell centers
                 U = alpha*(Uas + Da*Ub) + beta*(Ubs + Db*Ua);
+                // overset: zero velocities in the hole cells
+                if (oversetMesh)
+                {
+                    Ur *= cellMask;
+                    U *= cellMask;
+                }
                 // Compute corrected phase velocity at cell centers
                 //       using updated semi-implicit drag
                 Ua = U + beta*Ur;
@@ -312,5 +361,8 @@ Description
                 U.correctBoundaryConditions();
             }
         }
+
+        // Dynamic mesh: update Ufa, Ufb and make the fluxes relative
+        #include "correctUfSed.H"
     }
 }

@@ -310,6 +310,7 @@ forAll(isNeiInterpolatedFace, faceI)
 
         Ub1Contrav[faceI].z() = transform(rot, HbbyA[cellId]).z();
         
+        HabyA[cellId] = transform(inv(rot), Ua1Contrav[faceI]);
         HbbyA[cellId] = transform(inv(rot), Ub1Contrav[faceI]);
     }
 }

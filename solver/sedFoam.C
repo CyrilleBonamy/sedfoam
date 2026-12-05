@@ -28,6 +28,10 @@ Description
     Solver for a system of 2 phases with one phase dispersed,
     e.g.  solid particles in a fluid.
 
+    Static or dynamic mesh (constant/dynamicMeshDict): mesh motion (solid
+    body, morphing, sixDoF...), AMI, topology changes (dynamicRefineFvMesh)
+    and overset meshes (dynamicOversetFvMesh).
+
     Reference:
     \verbatim
         Chauchat J., Cheng Z., Nagel T., Bonamy C., & Hsu T-J. (2017).
@@ -51,6 +55,8 @@ Date
 \*---------------------------------------------------------------------------*/
 
 #include "fvCFD.H"
+#include "dynamicFvMesh.H"
+#include "CorrectPhi.H"
 #include "singlePhaseTransportModel.H"
 #include "sedIncompressibleTurbulenceModel.H"
 
@@ -63,11 +69,19 @@ Date
 
 #include "kineticTheoryModel.H"
 #include "granularRheologyModel.H"
+#include "topoChangeField.H"
 #include "pimpleControl.H"
 #include "fvOptions.H"
 #include "fixedValueFvsPatchFields.H"
-//#include "IOMRFZoneList.H"
-//#include "IOMRFZoneList.H"
+
+// overset
+#include "oversetFvMeshBase.H"
+#include "cellCellStencilObject.H"
+#include "localMin.H"
+#include "interpolationCellPoint.H"
+#include "transform.H"
+#include "fvMeshSubset.H"
+#include "oversetAdjustPhi.H"
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
@@ -76,13 +90,15 @@ int main(int argc, char *argv[])
  //   #include "postProcess.H"
     #include "setRootCase.H"
     #include "createTime.H"
-    #include "createMesh.H"
+    #include "createDynamicFvMesh.H"
     #include "createControl.H"
+    #include "createSedDyMControls.H"
 
     #include "readGravity.H"
     #include "createFields.H"
     #include "createTurbulence.H"
     #include "createFvOptions.H"
+    #include "createDyMFields.H"
 
     #include "initContinuityErrs.H"
     #include "createTimeControls.H"
@@ -149,6 +165,7 @@ int main(int argc, char *argv[])
     while (runTime.run())
     {
         #include "readTwoPhaseEulerFoamControls.H"
+        #include "readSedDyMControls.H"
         #include "CourantNos.H"
         #include "alphaCourantNo.H"
         #include "setDeltaT.H"
@@ -158,6 +175,9 @@ int main(int argc, char *argv[])
 
 //      Apply a ramp in time on the gravity acceleration
         #include "gravityRamp.H"
+
+//      Mesh motion, topology changes and overset (dynamic mesh only)
+        #include "moveMesh.H"
 
 //      Pressure-velocity PIMPLE corrector loop
         while (pimple.loop())

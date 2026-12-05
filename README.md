@@ -30,7 +30,9 @@ A three-dimensional two-phase flow solver, SedFoam, has been developed for sedim
 *   a hybrid RANS-LES k − ω SAS model;
 *   LES with Smagorinsky or dynamic Lagrangian sub-grid scale models for the fluid and the particle phases.
 
-Additional executables are provided: `sedFoam_rbghMULES` (MULES-limited volume fraction transport), `overSedDymFoam_rbgh` (dynamic and overset meshes) and `sedVegFoam_rbgh` (flows through vegetation).
+The main solver `sedFoam_rbgh` runs on static or dynamic meshes (`constant/dynamicMeshDict`): mesh motion (solid body, morphing, six-DoF), rotating zones with AMI, adaptive mesh refinement and overset meshes (see tutorialsDyM).
+
+Additional executables are provided: `sedFoam_rbghMULES` (MULES-limited volume fraction transport) and `sedVegFoam_rbgh` (flows through vegetation).
 
 Installation
 ------------
