@@ -67,6 +67,9 @@ fluxes are rebuilt by the solver from the face velocities Ufa and Ufb after each
             (alphacf none) (betacf none) (ghf none) (faceMask none)
         );
 
+Examples: tutorialsDyM/2DMixerAMI (rotating zone with cyclicAMI) and
+tutorialsDyM/3DSettlingCloudAMR (adaptive mesh refinement).
+
 
 \tableofcontents{xml:1}
 
