@@ -55,7 +55,7 @@ volTensorField Rca
 (
     "Rca",
     ((2.0/3.0)*I)*((nuEffa+nuFra/(alpha+alphaSmall))*tr(gradUaT)
-    + spherSigmaSGSa + CtIso*sqr(Ct)*turbulenceb->k())
+    + spherSigmaSGSa)
     - (nuEffa+nuFra/(alpha+alphaSmall))*gradUaT
 );
 
@@ -99,7 +99,7 @@ fvOptions.correct(Ua);
 volTensorField Rcb
 (
     "Rcb",
-    ((2.0/3.0)*I)*(nuEffb*tr(gradUbT) + spherSigmaSGSb)
+    ((2.0/3.0)*I)*(nuEffb*tr(gradUbT))
     - nuEffb*gradUbT
 );
 

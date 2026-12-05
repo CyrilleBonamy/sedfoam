@@ -91,6 +91,13 @@ License
           // diagonal part of stress --> move to Rca in UEqns.H ?
           + (oneOverAlpha/rhoa*fvc::snGrad(lambdaUa*tr(gradUaT)))
            *rUaAf*mesh.magSf()
+          // isotropic particle stress 2/3 Ct^2 k_b of the Ct model (on the
+          // faces, like grad(pa) and as in pUf)
+          - (
+                scalar(2.0/3.0)*oneOverAlpha
+               *fvc::snGrad((alpha+alphaSmall)*CtIso*sqr(Ct)*turbulenceb->k())
+            )
+           *rUaAf*mesh.magSf()
           // gravity
           + rUaAf
            *(
@@ -116,7 +123,12 @@ License
            faceMask*( rUbAf*((gradPOSC/rhob) & mesh.Sf())
           // Convective acceleration for 1D non-uniform simulation
           - rUbAf*fvc::interpolate(neg(alpha-0.3))*((gradConvAcc/rhob)
-            & mesh.Sf()))
+            & mesh.Sf())
+          // isotropic part of the fluid turbulent stress, 2/3 k (RAS, with
+          // fluidIsotropicTurbStress) or SGS (LES), on the faces as in pUf
+          - (fvc::interpolate(scalar(2.0)/(beta*scalar(3.0)))
+           *fvc::snGrad(spherSigmaSGSb*beta))
+           *rUbAf*mesh.magSf())
         );
         if (not SUSaniso)
         {

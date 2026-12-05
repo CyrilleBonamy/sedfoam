@@ -782,6 +782,13 @@ granularRheologyModel granularRheology
 // theory (the particle velocity fluctuations are then given by Theta)
 const scalar CtIso(kineticTheory.on() ? 0.0 : 1.0);
 
+// Isotropic part of the fluid Reynolds stress, -2/3 rhob beta k delta_ij, in
+// RAS (off by default)
+Switch fluidIsotropicTurbStress
+(
+    forceProperties.getOrDefault<Switch>("fluidIsotropicTurbStress", false)
+);
+
 // Dsmall is documented (and set in the tutorials) in
 // granularRheologyProperties: when present there, it overrides the value
 // read from transportProperties
