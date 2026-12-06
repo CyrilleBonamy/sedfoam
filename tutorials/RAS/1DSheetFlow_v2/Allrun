@@ -7,6 +7,6 @@ blockMesh
 cp -r 0_org 0
 
 # Run sedFoam
-sedFoam_rbgh_v2 > log&
+sedFoam_rbgh > log&
 
 

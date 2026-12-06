@@ -1,7 +1,7 @@
 """
 Compare the 1DSheetFlow tutorial run with sedFoam_rbgh (standard) and
-1DSheetFlow_v2 run with sedFoam_rbgh_v2, which adds the isotropic fluid
-Reynolds stress -2/3 rhob beta k delta_ij in RAS.
+1DSheetFlow_v2 run with fluidIsotropicTurbStress on (constant/forceProperties),
+which adds the isotropic fluid Reynolds stress -2/3 rhob beta k delta_ij in RAS.
 
 Run both cases first (Allrun in tutorials/RAS/1DSheetFlow and
 tutorials/RAS/1DSheetFlow_v2), then run this script from tutorials/Py.
@@ -89,7 +89,7 @@ zmax = 25
 basepath = "../RAS/"
 cases = [
     ("1DSheetFlow/", "sedFoam_rbgh", "-"),
-    ("1DSheetFlow_v2/", r"sedFoam_rbgh_v2 ($-2/3\,\rho^b\beta k\,\delta_{ij}$)", "--"),
+    ("1DSheetFlow_v2/", r"fluidIsotropicTurbStress ($-2/3\,\rho^b\beta k\,\delta_{ij}$)", "--"),
 ]
 
 #

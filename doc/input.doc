@@ -287,7 +287,7 @@ tilt            | to mimic bedslope with gradPMEAN |    0         | 0 or 1      
 Cvm             | virtual mass force coef.         |    0         | 0-10         | -            |
 Cl              | Lift force coef.                 |    0         | 0-10         | -            |
 Ct              | Ct model coef. nuEffa=Ct^2 nutb, isotropic stress 2/3 Ct^2 kb (not with kinetic theory) |    0  | 0-1 | - |
-fluidIsotropicTurbStress | add -2/3 rhob beta k delta_ij to the fluid stress (RAS) | false (true in sedFoam_rbgh_v2) | true or false | boolean |
+fluidIsotropicTurbStress | add -2/3 rhob beta k delta_ij to the fluid stress (RAS) | false | true or false | boolean |
 InitFreeze      | Freeze solid phase               |    0         | 0, 1 or 2    | -            |
 fixbeddepth     | depth below which to freeze      |    0         | 0 to max(Y)  | m            |
 ClipUa          | impose U.a=U.b for alpha<alphaSmall|    0         | 0 or 1       | -            |

@@ -11,7 +11,5 @@ wclean libso kineticTheoryModels
 wclean
 cd sedVegFoam
 wclean
-cd ../sedFoamV2
-wclean
 
 #------------------------------------------------------------------------------

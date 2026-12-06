@@ -28,6 +28,4 @@ wmake libso granularRheologyModels
 wmake
 cd sedVegFoam
 wmake
-cd ../sedFoamV2
-wmake
 #------------------------------------------------------------------------------
