@@ -5,6 +5,8 @@
     \\  /    A nd           | Copyright (C) 2011-2016 OpenFOAM Foundation
      \\/     M anipulation  |
 -------------------------------------------------------------------------------
+    Copyright (C) 2011-2016 OpenFOAM Foundation
+-------------------------------------------------------------------------------
 License
     This file is part of OpenFOAM.
 
@@ -136,7 +138,6 @@ Description
         //    fvOptions.makeRelative(phiHabyA);
         //    fvOptions.makeRelative(phiHbbyA);
 
-
         // Fix for gravity on outlet boundary.
         forAll(p_rbgh.boundaryField(), patchi)
         {
@@ -166,12 +167,6 @@ Description
              }
              if (p_rbgh.boundaryField().types()[patchi] ==
                  "outletInlet")
-             {
-                 phiDraga.boundaryFieldRef()[patchi] = 0.0;
-                 phiDragb.boundaryFieldRef()[patchi] = 0.0;
-             }
-             if (p_rbgh.boundaryField().types()[patchi] ==
-                 "fixedFluxPressure")
              {
                  phiDraga.boundaryFieldRef()[patchi] = 0.0;
                  phiDragb.boundaryFieldRef()[patchi] = 0.0;
