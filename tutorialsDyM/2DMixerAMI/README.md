@@ -8,12 +8,13 @@ patches. The mesh is the one of the OpenFOAM tutorial
 `incompressible/pimpleFoam/laminar/mixerVesselAMI2D`.
 
 The flux correction after each mesh motion is enabled in system/fvSolution
-(`correctPhi yes;`). The interpolation across the sliding AMI interface is not
-exactly conservative, so the total sediment volume drifts slightly. The drift
-grows with the time step and with the gradients of alpha.a across the
-interface: about -0.4 % after 2 s (2 revolutions) with maxDeltaT = 2.5e-4
-(system/controlDict). With a rotation of the whole mesh (no sliding at the
-interface) the sediment volume is conserved.
+(`correctPhi yes;`).
+
+The fluxes computed on both sides of a cyclicAMI interface are not exactly
+consistent in OpenFOAM, which makes the sediment leak at the sliding interface
+(-0.4 % after 2 revolutions). sedFoam_rbgh makes them consistent (PIMPLE
+switch `consistentAMIFlux`, true by default): the sediment volume is then
+conserved (relative drift about 4e-6 after 2 s with this tutorial).
 
 Usage
 -----

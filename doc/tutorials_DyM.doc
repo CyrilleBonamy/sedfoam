@@ -53,6 +53,7 @@ Optional entries of the PIMPLE dictionary (system/fvSolution):
 
         correctPhi            false; // divergence-free flux after a mesh change ("pcorr" solver)
         checkMeshCourantNo    false; // print the mesh Courant number
+        consistentAMIFlux     true;  // fluxes consistent across cyclicAMI interfaces
         massFluxInterpolation false; // overset only
         oversetAdjustPhi      false; // overset only
         adjustZone            -1;    // overset only
