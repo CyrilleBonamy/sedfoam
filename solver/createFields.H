@@ -1,8 +1,8 @@
 /*---------------------------------------------------------------------------*\
   =========                 |
   \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
-   \\    /   O peration     |
-    \\  /    A nd           | Copyright (C) 2011-2016 OpenFOAM Foundation
+   \\    /   O peration     | Version:  2.3.0
+    \\  /    A nd           | Web:      www.OpenFOAM.com
      \\/     M anipulation  |
 -------------------------------------------------------------------------------
 License
@@ -61,7 +61,6 @@ IOdictionary ppProperties
 );
 
 // Read ppProperties
-
 
 dimensionedScalar alphaMax
 (
@@ -496,7 +495,7 @@ Switch writeMomentumBudget
     forceProperties.getOrDefault<Switch>("writeMomentumBudget", false)
 );
 
-Info<< "Initializing with specified pressure gradient:"
+Info<< "Initializing with specified pressure gradient:\n"
 << gradPOSC.value() << endl << endl;
 
 // open files to write gradP info
@@ -775,19 +774,10 @@ granularRheologyModel granularRheology
 const scalar CtIso(kineticTheory.on() ? 0.0 : 1.0);
 
 // Isotropic part of the fluid Reynolds stress, -2/3 rhob beta k delta_ij, in
-// RAS (off by default; on by default in sedFoam_rbgh_v2)
-#ifdef FLUIDKISO
-const Switch fluidIsotropicTurbStressDefault(true);
-#else
-const Switch fluidIsotropicTurbStressDefault(false);
-#endif
+// RAS (off by default)
 Switch fluidIsotropicTurbStress
 (
-    forceProperties.getOrDefault<Switch>
-    (
-        "fluidIsotropicTurbStress",
-        fluidIsotropicTurbStressDefault
-    )
+    forceProperties.getOrDefault<Switch>("fluidIsotropicTurbStress", false)
 );
 
 // Dsmall is documented (and set in the tutorials) in
@@ -994,7 +984,6 @@ volVectorField divTauaContr
     ),
     fvc::grad(pff)
 );
-
 
 volVectorField ViscStressContr
 (
