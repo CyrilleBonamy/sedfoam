@@ -2,8 +2,8 @@
 | =========                 |                                                 |
 | \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
 |  \\    /   O peration     | Version:  2.3.0                                 |
-|   \\  /    A nd           | Web:      www.OpenFOAM.com                      |
-|    \\/     M anipulation  |                                                 |
+|   \\\\  /    A nd           | Web:      www.OpenFOAM.com                      |
+|    \\\/     M anipulation  |                                                 |
 \*---------------------------------------------------------------------------*/
 FoamFile
 {
@@ -13,9 +13,9 @@ FoamFile
     location    "constant";
     object      forceProperties;
 }
-// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-// * * * * * * * * * * * * * following are for presure * * * * * * * * * * * * * * * //
+// * * * * * * * * * * * * * following are for presure * * * * * * * * * * * * * //
 gradPMEAN        gradPMEAN        [ 1 -2 -2 0 0 0 0 ] (18.639 0 0 ); // mean pressure
 
 Cvm             Cvm [ 0 0 0 0 0 ] 0;                // Virtual/Added Mass coefficient
@@ -24,8 +24,10 @@ Cl              Cl [ 0 0 0 0 0 ] 0;                 // Lift force coefficient
 
 Ct              Ct [ 0 0 0 0 0 ] 0;                 // Eddy diffusivity coefficient for phase a
 
+fluidIsotropicTurbStress  true;   // isotropic fluid Reynolds stress -2/3 rhob beta k delta_ij in RAS
+
 writeTau        true;
 
 debugInfo	true;
  
-// * * * * * * * * * * * * end of definition of pressure * * * * * * * * * * * * * //
+// * * * * * * * * * * * * * end of definition of pressure * * * * * * * * * * * * * //
