@@ -13,7 +13,5 @@ cd overSedDymFoam
 wclean
 cd ../sedVegFoam
 wclean
-cd ../sedFoamV2
-wclean
 
 #------------------------------------------------------------------------------
