@@ -237,6 +237,13 @@ Description
         //      (account for momentum fluxes computed at cell faces)
         surfaceScalarField phiaHbyA(phiUa + phiDraga);
         surfaceScalarField phibHbyA(phiUb + phiDragb);
+        // Fluxes consistent across the cyclicAMI interfaces
+        const bool amiFluxCorr(cyclicAMIMesh && consistentAMIFlux);
+        if (amiFluxCorr)
+        {
+            makeAMIFluxConsistent(phiaHbyA);
+            makeAMIFluxConsistent(phibHbyA);
+        }
 
         // Face-drag coefficients
         surfaceScalarField rAUKda(fvc::interpolate(beta/rhoa*K*rUaA));
@@ -254,6 +261,11 @@ Description
             alphaf*(phiaHbyA + rAUKda*fvc::absolute(phib, Ub))
           + betaf*(phibHbyA + rAUKdb*fvc::absolute(phia, Ua))
         );
+
+        if (amiFluxCorr)
+        {
+            makeAMIFluxConsistent(phiHbyA);
+        }
 
         // overset: adjust the fluxes on the fringe to obey continuity
         if (oversetMesh && adjustFringe)
@@ -325,6 +337,11 @@ Description
                 //       using updated semi-implicit drag
                 phia = phi + betaf*(phir);
                 phib = phi - alphaf*(phir);
+                if (amiFluxCorr)
+                {
+                    makeAMIFluxConsistent(phia);
+                    makeAMIFluxConsistent(phib);
+                }
 
                 // Compute contibuity error
                 #include "continuityErrsSed.H"

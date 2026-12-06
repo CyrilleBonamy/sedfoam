@@ -91,6 +91,12 @@ if (mesh.changing())
     // on the new mesh, and consistent boundary fluxes
     correctUphiBCs(Ua, phia);
     correctUphiBCs(Ub, phib);
+    // Fluxes consistent across the cyclicAMI interfaces
+    if (cyclicAMIMesh && consistentAMIFlux)
+    {
+        makeAMIFluxConsistent(phia);
+        makeAMIFluxConsistent(phib);
+    }
     // Mixture velocity (calculated BCs) consistent with the new wall velocities
     U = alpha*Ua + beta*Ub;
     {

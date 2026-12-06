@@ -70,6 +70,7 @@ Date
 #include "kineticTheoryModel.H"
 #include "granularRheologyModel.H"
 #include "topoChangeField.H"
+#include "consistentAMIFlux.H"
 #include "pimpleControl.H"
 #include "fvOptions.H"
 #include "fixedValueFvsPatchFields.H"

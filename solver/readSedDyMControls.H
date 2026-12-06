@@ -29,6 +29,9 @@ correctPhi = pimple.dict().getOrDefault("correctPhi", correctPhi);
 checkMeshCourantNo =
     pimple.dict().getOrDefault("checkMeshCourantNo", checkMeshCourantNo);
 
+consistentAMIFlux =
+    pimple.dict().getOrDefault("consistentAMIFlux", consistentAMIFlux);
+
 massFluxInterpolation =
     pimple.dict().getOrDefault("massFluxInterpolation", massFluxInterpolation);
 

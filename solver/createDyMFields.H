@@ -34,6 +34,10 @@ Description
 // Overset mesh?
 const bool oversetMesh(isA<oversetFvMeshBase>(mesh));
 
+// cyclicAMI patches? (fluxes made consistent across the AMI interfaces, see
+// consistentAMIFlux.H and the PIMPLE switch consistentAMIFlux)
+const bool cyclicAMIMesh(hasCyclicAMI(mesh));
+
 if (mesh.dynamic())
 {
     Info<< "Dynamic mesh: " << mesh.type()

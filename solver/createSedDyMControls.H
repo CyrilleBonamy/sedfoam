@@ -24,6 +24,7 @@ Description
 
         correctPhi            false; // flux correction after mesh change
         checkMeshCourantNo    false; // print the mesh Courant number
+        consistentAMIFlux     true;  // fluxes consistent across cyclicAMI
         // overset only
         massFluxInterpolation false; // interpolated HbyA on C-I faces
         oversetAdjustPhi      false; // adjust the fluxes on the fringe
@@ -40,6 +41,11 @@ bool correctPhi
 bool checkMeshCourantNo
 (
     pimple.dict().getOrDefault("checkMeshCourantNo", false)
+);
+
+bool consistentAMIFlux
+(
+    pimple.dict().getOrDefault("consistentAMIFlux", true)
 );
 
 bool massFluxInterpolation
