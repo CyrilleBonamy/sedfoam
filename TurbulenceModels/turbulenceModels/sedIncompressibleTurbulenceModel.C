@@ -74,7 +74,7 @@ Foam::sedIncompressibleTurbulenceModel<TransportModel>::New
     const surfaceScalarField& alphaRhoPhi,
     const surfaceScalarField& phi,
     const TransportModel& transportModel,
-    const word& propertiesName = turbulenceModel::propertiesName
+    const word& propertiesName
 )
 {
     return autoPtr<sedIncompressibleTurbulenceModel>
@@ -212,6 +212,6 @@ Foam::tmp<Foam::volScalarField>
 Foam::sedIncompressibleTurbulenceModel<TransportModel>::
 spherSigmaSGS()
 {
-    return (2.0/3.0)*k();
+    return (2.0/3.0)*this->k();
 }
 // ************************************************************************* //
